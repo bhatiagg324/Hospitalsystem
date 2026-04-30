@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HMS</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🌗 THEME TOGGLE (TOP RIGHT) -->
+<div style="position:fixed; top:20px; right:20px; z-index:1200;">
+    <label class="theme-switch">
+        <input type="checkbox" id="themeToggle" onchange="toggleTheme()">
+        <span class="slider"></span>
+    </label>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+        <span>🏥</span> HMS
+    </div>
+
+    <div class="sidebar-nav">
+
+        <div class="nav-group-label">Overview</div>
+        <button onclick="showDashboard(this)">Dashboard</button>
+
+        <div class="nav-group-label">Manage</div>
+        <button onclick="showSection('patients', this)">Patients</button>
+        <button onclick="showSection('appointments', this)">Appointments</button>
+        <button onclick="showSection('treatments', this)">Treatments</button>
+        <button onclick="showSection('billing', this)">Billing</button>
+        <button onclick="showSection('doctors', this)">Doctors</button>
+
+        <div class="nav-group-label">Add new</div>
+        <button onclick="showForm('patientForm', this)">➕ Add patient</button>
+        <button onclick="showForm('doctorForm', this)">➕ Add doctor</button>
+
+    </div>
+
+    <div class="sidebar-bottom">
+        <div class="user-row">
+            <div class="user-avatar" id="userAvatar">AD</div>
+            <div class="user-info">
+                <div class="user-name" id="userName">Admin</div>
+                <div class="user-role" id="userRole">Administrator</div>
+            </div>
+        </div>
+        <button onclick="logout()" style="width:100%; margin-top:6px; opacity:0.6;">🚪 Logout</button>
+    </div>
+
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- MENU BUTTON -->
+<button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- MAIN -->
+<div class="main">
+
+    <h1>Hospital Management System</h1>
+
+    <!-- ================= DASHBOARD ================= -->
+    <div id="dashboard" class="section show">
+
+        <div class="dashboard">
+            <div class="card"><p id="totalPatients">0</p><span>Patients</span></div>
+            <div class="card"><p id="totalDoctors">0</p><span>Doctors</span></div>
+            <div class="card"><p id="totalRevenue">0</p><span>Revenue</span></div>
+            <div class="card"><p id="pendingBills">0</p><span>Pending</span></div>
+        </div>
+       
+
+        <div class="dashboard-grid">
+
+            <div class="card">
+                <h3>Recent Patients</h3>
+                <ul id="recentPatients"></ul>
+            </div>
+        
+            <div class="card">
+                <h3>Today's Appointments</h3>
+                <ul id="todayAppointments"></ul>
+            </div>
+        
+            <div class="card">
+                <h3>Doctor Specializations</h3>
+                <canvas id="specChart" height="220"></canvas>
+            </div>
+        
+            <div class="card small-card">
+                <h3>Payment Overview</h3>
+                <div class="payment-chart-box">
+                    <canvas id="paymentChart"></canvas>
+                </div>
+            </div>
+        
+        </div>
+
+    </div>
+
+    <!-- ================= FILTERS ================= -->
+    <div id="filters" class="filters" style="display:none;">
+
+        <input id="searchInput" placeholder="Search patient...">
+
+        <select id="filterDoctor">
+            <option value="">All Doctors</option>
+        </select>
+
+        <input type="date" id="startDate">
+        <input type="date" id="endDate">
+
+        <button onclick="applyFilters()">Filter</button>
+        <button onclick="resetFilters()">Reset</button>
+
+    </div>
+
+    <!-- ================= TABLES ================= -->
+    
+
+    <!-- ================= FORMS ================= -->
+
+    <!-- PATIENT FORM -->
+    <div id="patientForm" class="form-section">
+        <div class="card">
+            <h3>Add Patient</h3>
+
+            <input id="name" placeholder="Name">
+            <input id="age" placeholder="Age">
+            <input id="phone" placeholder="Phone">
+
+            <select id="doctor"></select>
+
+            <input id="date" type="datetime-local">
+            <input id="treatment" placeholder="Treatment">
+            <input id="cost" placeholder="Cost">
+
+            <button onclick="addFull()">Add Patient</button>
+        </div>
+    </div>
+
+    <!-- DOCTOR FORM -->
+    <div id="doctorForm" class="form-section">
+        <div class="card">
+            <h3>Add Doctor</h3>
+
+            <input id="doc_name" placeholder="Doctor Name">
+            <input id="doc_specialization" placeholder="Specialization">
+
+            <button onclick="addDoctor()">Add Doctor</button>
+        </div>
+    </div>
+    <!-- ================= TABLES ================= -->
+
+<div id="patients" class="section">
+    <div class="table-card">
+        <div class="table-topbar">
+            <div class="table-title">Patients</div>
+        </div>
+        <div class="table-wrap">
+            <table id="t1"></table>
+        </div>
+        <div class="table-pagination" id="patientPagination"></div>
+    </div>
+</div>
+<div id="appointments" class="section">
+    <div class="table-card">
+        <div class="table-topbar">
+            <div class="table-title">Appointments</div>
+            <div class="table-topbar-right">
+                <div class="search-box">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398l3.85 3.85a1 1 0 001.415-1.415l-3.868-3.833zm-5.242 1.156a5 5 0 110-10 5 5 0 010 10z"/></svg>
+                    <input id="appointmentSearch" placeholder="Search appointments..." oninput="searchAppointments()">
+                </div>
+            </div>
+        </div>
+        <div class="table-wrap"><table id="t2"></table></div>
+        <div class="table-pagination" id="appointmentPagination"></div>
+    </div>
+</div>
+
+<div id="treatments" class="section">
+    <div class="table-card">
+        <div class="table-topbar">
+            <div class="table-title">Treatments</div>
+            <div class="table-topbar-right">
+                <div class="search-box">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398l3.85 3.85a1 1 0 001.415-1.415l-3.868-3.833zm-5.242 1.156a5 5 0 110-10 5 5 0 010 10z"/></svg>
+                    <input id="treatmentSearch" placeholder="Search treatments..." oninput="searchTreatments()">
+                </div>
+            </div>
+        </div>
+        <div class="table-wrap"><table id="t3"></table></div>
+        <div class="table-pagination" id="treatmentPagination"></div>
+    </div>
+</div>
+
+<div id="billing" class="section">
+    <div class="table-card">
+        <div class="table-topbar">
+            <div class="table-title">Billing</div>
+            <div class="table-topbar-right">
+                <div class="search-box">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398l3.85 3.85a1 1 0 001.415-1.415l-3.868-3.833zm-5.242 1.156a5 5 0 110-10 5 5 0 010 10z"/></svg>
+                    <input id="billingSearch" placeholder="Search billing..." oninput="searchBilling()">
+                </div>
+                <select id="billingStatusFilter" onchange="searchBilling()" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+        </div>
+        <div class="table-wrap"><table id="t4"></table></div>
+        <div class="table-pagination" id="billingPagination"></div>
+    </div>
+</div>
+
+<div id="doctors" class="section">
+    <div class="table-card">
+        <div class="table-topbar">
+            <div class="table-title">Doctors</div>
+            <div class="table-topbar-right">
+                <div class="search-box">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 10-1.397 1.398l3.85 3.85a1 1 0 001.415-1.415l-3.868-3.833zm-5.242 1.156a5 5 0 110-10 5 5 0 010 10z"/></svg>
+                    <input id="doctorSearch" placeholder="Search doctors..." oninput="searchDoctors()">
+                </div>
+                <button class="add-shortcut-btn" onclick="showForm('doctorForm', null)">+ Add doctor</button>
+            </div>
+        </div>
+        <div class="table-wrap"><table id="t5"></table></div>
+        <div class="table-pagination" id="doctorPagination"></div>
+    </div>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

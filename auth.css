@@ -1,0 +1,219 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    background: #0d0d0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.auth-card {
+    width: 400px;
+    max-width: 92vw;
+    background: #1a1a1a;
+    border: 0.5px solid #333;
+    border-radius: 16px;
+    padding: 36px 32px;
+}
+
+/* logo */
+.auth-logo {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-logo-icon {
+    width: 48px;
+    height: 48px;
+    background: #2563eb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 22px;
+}
+
+.auth-logo-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.auth-logo-sub {
+    font-size: 12px;
+    color: #555;
+    margin-top: 2px;
+}
+
+/* heading */
+.auth-heading { font-size: 20px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+.auth-subheading { font-size: 13px; color: #666; margin-bottom: 24px; }
+
+/* field */
+.field { margin-bottom: 16px; }
+
+.field-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: #666;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.field-wrap {
+    position: relative;
+}
+
+.field-wrap input {
+    width: 100%;
+    padding: 11px 14px;
+    background: #111;
+    border: 0.5px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-wrap input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.field-wrap input::placeholder { color: #444; }
+
+/* eye toggle */
+.eye-btn {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #555;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    line-height: 1;
+}
+
+.eye-btn:hover { color: #888; }
+
+/* password strength */
+.strength-bars {
+    display: flex;
+    gap: 4px;
+    margin-top: 7px;
+}
+
+.strength-bars span {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: #333;
+    transition: background 0.3s;
+}
+
+.strength-label {
+    font-size: 11px;
+    margin-top: 4px;
+    height: 14px;
+}
+
+/* role picker */
+.role-row {
+    display: flex;
+    gap: 8px;
+}
+
+.role-opt {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 0.5px solid #333;
+    background: transparent;
+    color: #666;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.role-opt:hover { border-color: #555; color: #999; }
+
+.role-opt.selected {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.12);
+    color: #2563eb;
+    font-weight: 500;
+}
+
+/* error */
+.field-error {
+    font-size: 11px;
+    color: #ef4444;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+/* submit */
+.auth-btn {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.auth-btn:hover { background: #1d4ed8; }
+.auth-btn:active { transform: scale(0.99); }
+.auth-btn:disabled { background: #1e3a6e; cursor: not-allowed; opacity: 0.7; }
+
+/* spinner */
+.spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* switch */
+.switch-text {
+    text-align: center;
+    font-size: 13px;
+    color: #555;
+    margin-top: 18px;
+}
+
+.switch-text span {
+    color: #2563eb;
+    cursor: pointer;
+}
+
+.switch-text span:hover { text-decoration: underline; }
